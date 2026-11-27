@@ -94,7 +94,23 @@ Seluruh latihan Part E telah diimplementasikan pada repository:
 
 ---
 
-## 4. Lesson Learned
+## 4. Bukti Eksekusi di GitHub Codespaces
+
+- **`make pipeline` (Part B & E):**
+  - Extract & Load: `raw.customers` = 20 rows, `raw.products` = 10 rows, `raw.sales` = 244 rows.
+  - `dbt run`: **PASS=12, WARN=0, ERROR=0** (termasuk 4 mart baru Part E).
+  - `dbt test`: **PASS=19, WARN=1, ERROR=0** (test baru `accepted_values` & `not_null` pada `dim_product.category` lulus; 1 warning pada `not_null_stg_sales_order_date`).
+- **`make break && make run-dag` (Part D — Skenario 2):**
+  - `raw.sales` = 291 rows (`sales_2024_08_orphan.csv` memuat `customer_id = 999`).
+  - `dbt_test` gagal (`FAIL 1 relationships_fact_sales_customer_id__customer_id__ref_dim_customer_`, `PASS=18 WARN=1 ERROR=1`), sehingga task `report` dan `export_monthly_revenue` dilewati (`DagRun Finished: state=failed`).
+- **`make fix && make run-dag` (Part D — Pemulihan + Data Juli 2024):**
+  - `raw.sales` = 289 rows (H1 + Juli 2024), seluruh 6 task sukses (`state=success`), dan file `data/export/monthly_revenue.csv` berhasil diekspor.
+
+![Output Monthly Revenue Report (Jan–Jul 2024)](docs/monthly_revenue_report.png)
+
+---
+
+## 5. Lesson Learned
 1. **Modularitas Mempermudah Debugging & Pemeliharaan**: Memisahkan Extract-Load, Transform, Testing, dan Reporting menjadi task independen membuat kegagalan langsung terisolasi pada titik masalahnya tanpa perlu membaca ulang seluruh skrip monolitik.
 2. **Idempotensi & Pola Glob Mendukung Skalabilitas**: Penggunaan `CREATE OR REPLACE` dan glob `sales_*.csv` memungkinkan data baru masuk secara otomatis tanpa perubahan kode, serta aman dijalankan ulang (*re-runnable*) setelah perbaikan data.
 3. **Data Quality sebagai Gerbang Otomatis (*Quality Gate*)**: Mengintegrasikan `dbt test` di dalam DAG mencegah data anomali (seperti *orphan foreign key*) mengalir hingga ke laporan akhir atau dashboard BI.
