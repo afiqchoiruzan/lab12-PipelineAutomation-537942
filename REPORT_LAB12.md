@@ -106,7 +106,13 @@ Seluruh latihan Part E telah diimplementasikan pada repository:
 - **`make fix && make run-dag` (Part D — Pemulihan + Data Juli 2024):**
   - `raw.sales` = 289 rows (H1 + Juli 2024), seluruh 6 task sukses (`state=success`), dan file `data/export/monthly_revenue.csv` berhasil diekspor.
 
-![Output Monthly Revenue Report (Jan–Jul 2024)](docs/monthly_revenue_report.png)
+![Gambar 1. Output dbt run pada make pipeline](docs/dbt_run.png)
+
+![Gambar 2. Output dbt test pada make pipeline](docs/dbt_test.png)
+
+![Gambar 3. Tampilan Airflow UI untuk DAG retail_pipeline](docs/airflow_ui.png)
+
+![Gambar 4. Output Monthly Revenue Report (Jan–Jul 2024)](docs/monthly_revenue_report.png)
 
 ---
 
