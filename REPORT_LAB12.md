@@ -110,9 +110,15 @@ Seluruh latihan Part E telah diimplementasikan pada repository:
 
 ![Gambar 2. Output dbt test pada make pipeline](docs/dbt_test.png)
 
-![Gambar 3. Tampilan Airflow UI untuk DAG retail_pipeline](docs/airflow_ui.png)
+![Gambar 3. dbt Docs Lineage Graph (raw → staging → star schema → marts)](docs/dbt_lineage_graph.png)
 
-![Gambar 4. Output Monthly Revenue Report (Jan–Jul 2024)](docs/monthly_revenue_report.png)
+![Gambar 4. Airflow UI Graph View untuk DAG retail_pipeline (6 task hijau)](docs/airflow_graph_view.png)
+
+![Gambar 5. Tampilan Airflow UI Overview dan riwayat 6 DAG runs](docs/airflow_ui.png)
+
+![Gambar 6. Output Monthly Revenue Report (Jan–Jul 2024)](docs/monthly_revenue_report.png)
+
+![Gambar 7. Output query mart baru Part E (mart_revenue_growth & mart_top_customers)](docs/mart_queries.png)
 
 ---
 
